@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Молодёжная активность — результаты опроса</title>
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111114;
+    --surface-2: #16161a;
+    --border: #1e1e22;
+    --border-2: #2a2a30;
+    --text: #e4e4e7;
+    --text-2: #a1a1aa;
+    --muted: #71717a;
+    --accent: #6ee7b7;
+    --accent-2: #7dd3fc;
+    --neg: #f87171;
+    --warn: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 11, 0.82);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    gap: 24px;
+  }
+  .logo {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--accent); }
+  nav ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color .15s ease;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--text); }
+
+  @media (max-width: 760px) {
+    nav ul { gap: 14px; }
+    nav a { font-size: 12.5px; }
+    .logo { font-size: 14px; }
+    nav ul li:nth-child(4),
+    nav ul li:nth-child(5) { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border); }
+  .eyebrow {
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 4.6vw, 46px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 20px;
+    max-width: 820px;
+  }
+  .hero p.lead {
+    font-size: 17px;
+    color: var(--text-2);
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+  .hero .meta {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .hero .meta .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .hero .meta .value { font-size: 14.5px; color: var(--text); font-weight: 500; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 76px 0; border-bottom: 1px solid var(--border); }
+  section.block > .container > h2 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  section.block > .container > .sub {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 36px;
+    max-width: 680px;
+  }
+
+  /* ---------- KPI ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+  }
+  .kpi .num {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .num em { color: var(--accent); font-style: normal; }
+  .kpi .desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+
+  /* ---------- Findings ---------- */
+  .findings { display: grid; gap: 12px; }
+  .finding {
+    display: flex;
+    gap: 18px;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    align-items: flex-start;
+  }
+  .finding .num {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    padding-top: 2px;
+    width: 22px;
+  }
+  .finding .text { font-size: 14.5px; color: var(--text-2); line-height: 1.55; }
+  .finding .text strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Mini charts grid ---------- */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .mini-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+  }
+  .mini-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .mini-card .mini-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* ---------- Bars ---------- */
+  .bars { display: flex; flex-direction: column; gap: 9px; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 260px 1fr 96px;
+    gap: 14px;
+    align-items: center;
+  }
+  .bar-label {
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.35;
+  }
+  .bar-track {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 40px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    width: 0;
+    transition: width .7s cubic-bezier(.22,.61,.36,1);
+  }
+  .bar-val {
+    font-size: 12px;
+    color: var(--text);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bar-val .n { color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .bar-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "label val" "track track";
+      gap: 4px 12px;
+    }
+    .bar-label { grid-area: label; font-size: 13px; }
+    .bar-val { grid-area: val; }
+    .bar-track { grid-area: track; }
+  }
+
+  /* ---------- Question cards ---------- */
+  .q-list { display: flex; flex-direction: column; gap: 14px; }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 26px 28px;
+  }
+  .q-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .q-num {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .q-title {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .q-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .q-card { padding: 20px 18px 22px; }
+    .q-title { font-size: 14.5px; }
+  }
+
+  /* ---------- Recommendations ---------- */
+  .recs { display: grid; gap: 12px; }
+  .rec {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .rec .tag {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    width: 60px;
+    padding-top: 3px;
+  }
+  .rec h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+  .rec p {
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* ---------- Method list ---------- */
+  .method-list {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .method-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    padding: 16px 22px;
+    background: var(--surface);
+    font-size: 14px;
+  }
+  .method-row .k { color: var(--muted); font-size: 13px; }
+  .method-row .v { color: var(--text); }
+  @media (max-width: 640px) {
+    .method-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ---------- Data ---------- */
+  .data-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .data-box p {
+    font-size: 14px;
+    color: var(--text-2);
+    max-width: 520px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: var(--accent);
+    color: #0a0a0b;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .btn:hover { opacity: .88; }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 15px; height: 15px; }
+
+  /* ---------- Notice ---------- */
+  .notice {
+    background: rgba(110, 231, 183, 0.06);
+    border: 1px solid rgba(110, 231, 183, 0.18);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-2);
+    margin-top: 24px;
+    line-height: 1.5;
+  }
+  .notice strong { color: var(--accent); font-weight: 600; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 40px 0 56px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--text-2); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  /* ---------- Print ---------- */
+  @media print {
+    header, footer, .btn { display: none !important; }
+    body { background: #fff; color: #000; }
+    .q-card, .kpi, .finding, .rec, .mini-card { border-color: #ccc; background: #fff; }
+    .bar-track { background: #eee; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Молодёжная <span>активность</span></div>
+    <nav>
+      <ul>
+        <li><a href="#results">Результаты</a></li>
+        <li><a href="#questions">Вопросы</a></li>
+        <li><a href="#recommendations">Рекомендации</a></li>
+        <li><a href="#method">Методология</a></li>
+        <li><a href="#data">Данные</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="eyebrow">Исследование · декабрь 2026</div>
+      <h1>Молодёжная активность: что показывают 52 ответа</h1>
+      <p class="lead">
+        Онлайн-опрос о вовлечённости в общественную жизнь, информированности,
+        барьерах и запросах молодёжи. Все вопросы, частоты и выводы — на одной странице.
+      </p>
+
+      <div class="meta">
+        <div><div class="label">Респондентов</div><div class="value">52</div></div>
+        <div><div class="label">Вопросов</div><div class="value">25</div></div>
+        <div><div class="label">Период</div><div class="value">19–23 декабря 2026</div></div>
+        <div><div class="label">Выборка</div><div class="value">Не репрезентативна</div></div>
+      </div>
+
+      <div class="notice">
+        <strong>Важно.</strong> Выборка — 52 человека, набранные методом самоотбора.
+        Результаты описывают опрошенных, а не всю молодёжь города или учебного заведения.
+        Подробнее — в разделе «Методология».
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="num">52</div>
+          <div class="desc">респондента приняли участие</div>
+        </div>
+        <div class="kpi">
+          <div class="num"><em>46,2%</em></div>
+          <div class="desc">называют главным барьером нехватку времени</div>
+        </div>
+        <div class="kpi">
+          <div class="num"><em>50%</em></div>
+          <div class="desc">хотели бы участвовать в волонтёрстве, но пока нет</div>
+        </div>
+        <div class="kpi">
+          <div class="num"><em>34,6%</em></div>
+          <div class="desc">совсем не информированы о молодёжных возможностях</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="results" class="block">
+    <div class="container">
+      <h2>Главные результаты</h2>
+      <p class="sub">Шесть наблюдений, которые повторяются в разных вопросах.</p>
+
+      <div class="findings">
+        <div class="finding">
+          <div class="num">01</div>
+          <div class="text"><strong>Главный барьер — время.</strong> 46,2% называют нехватку свободного времени из-за учёбы или работы. Это барьер доступности, а не мотивации.</div>
+        </div>
+        <div class="finding">
+          <div class="num">02</div>
+          <div class="text"><strong>Отложенный спрос на волонтёрство.</strong> 50% не участвовали в волонтёрских инициативах за последний год, но хотели бы. Ещё 30,8% участвовали 1–2 раза.</div>
+        </div>
+        <div class="finding">
+          <div class="num">03</div>
+          <div class="text"><strong>Информационный вакуум.</strong> 34,6% совсем не информированы о доступных проектах, ещё 11,5% говорят, что информация до них не доходит. Главный канал — соцсети и Telegram (51,9%).</div>
+        </div>
+        <div class="finding">
+          <div class="num">04</div>
+          <div class="text"><strong>Вера в себя сильнее веры в инфраструктуру.</strong> 78,8% считают, что активность молодёжи способна улучшить жизнь. Но 59,6% не удовлетворены инфраструктурой досуга, а 50% называют возможности профстарта «удовлетворительными».</div>
+        </div>
+        <div class="finding">
+          <div class="num">05</div>
+          <div class="text"><strong>Запрос на соучастие.</strong> 86,5% важно, чтобы молодёжь сама придумывала и организовывала проекты, а не только приходила зрителем.</div>
+        </div>
+        <div class="finding">
+          <div class="num">06</div>
+          <div class="text"><strong>Дефицит пространств и карьеры.</strong> 32,7% не хватает открытых коворкингов и бесплатных мест, 28,8% — карьерных клубов, стажировок и встреч с профессионалами.</div>
+        </div>
+      </div>
+
+      <div class="mini-grid" id="mini-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section id="questions" class="block">
+    <div class="container">
+      <h2>Все вопросы и распределения</h2>
+      <p class="sub">25 вопросов с точными формулировками, количествами и процентами. n = 52 по каждому вопросу.</p>
+      <div class="q-list" id="questions-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= RECOMMENDATIONS ================= -->
+  <section id="recommendations" class="block">
+    <div class="container">
+      <h2>Что из этого следует</h2>
+      <p class="sub">Рекомендации, вытекающие из данных. Это гипотезы для обсуждения, а не доказанные решения.</p>
+
+      <div class="recs">
+        <div class="rec">
+          <div class="tag">01</div>
+          <div>
+            <h4>Снять барьер времени</h4>
+            <p>Короткие форматы на 1–2 часа, вечерние и выходные слоты, встраивание активностей в учебный процесс. 46,2% указывают именно на нехватку времени.</p>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="tag">02</div>
+          <div>
+            <h4>Закрыть информационный вакуум</h4>
+            <p>Соцсети и Telegram (51,9%) — основной канал. Плюс стенды и кураторы в учебных заведениях (13,5%). Единый календарь событий и понятные анонсы.</p>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="tag">03</div>
+          <div>
+            <h4>Создать физические точки входа</h4>
+            <p>Открытые коворкинги и бесплатные пространства для учёбы и общения — самый частый запрос (32,7%). Это инфраструктурная, а не мотивационная проблема.</p>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="tag">04</div>
+          <div>
+            <h4>Развить карьерный трек</h4>
+            <p>Стажировки, встречи с профессионалами, наставничество — вторая по частоте потребность (28,8%). 50% оценивают текущие возможности профстарта как «удовлетворительные».</p>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="tag">05</div>
+          <div>
+            <h4>Дать короткие волонтёрские акции</h4>
+            <p>50% хотели бы участвовать, но не делают. Низкий порог входа: одна акция — один вечер, понятная польза, без долгих обязательств.</p>
+          </div>
+        </div>
+        <div class="rec">
+          <div class="tag">06</div>
+          <div>
+            <h4>Вовлекать в соорганизацию</h4>
+            <p>86,5% хотят, чтобы молодёжь участвовала в придумывании и организации. Это запрос на субъектность, а не на «мероприятия для галочки».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section id="method" class="block">
+    <div class="container">
+      <h2>Методология и ограничения</h2>
+      <p class="sub">Как проводился опрос и что важно учитывать при чтении результатов.</p>
+
+      <div class="method-list">
+        <div class="method-row"><div class="k">Способ сбора</div><div class="v">Онлайн-форма (Яндекс Формы)</div></div>
+        <div class="method-row"><div class="k">Период</div><div class="v">19–23 декабря 2026</div></div>
+        <div class="method-row"><div class="k">Объём выборки</div><div class="v">52 ответа, 25 вопросов</div></div>
+        <div class="method-row"><div class="k">Тип выборки</div><div class="v">Не вероятностная, самоотбор</div></div>
+        <div class="method-row"><div class="k">Состав</div><div class="v">Женщины — 59,6%; 14–20 лет — 67,3%; учащиеся — 63,5%</div></div>
+        <div class="method-row"><div class="k">Кодирование</div><div class="v">1–5 по порядку вариантов, 0 — «затрудняюсь ответить»</div></div>
+        <div class="method-row"><div class="k">Обезличивание</div><div class="v">ID и временные метки не публикуются</div></div>
+        <div class="method-row"><div class="k">Ограничения</div><div class="v">Малая выборка, смещение самоотбора, доли женщин и молодых выше, возможны противоречия в ответах</div></div>
+      </div>
+
+      <div class="notice">
+        <strong>Как читать.</strong> Все проценты — от 52 респондентов. Сравнения подгрупп
+        (например, «девушки vs юноши») при таких размерах выборки статистически неустойчивы
+        и на сайте не делаются. «Молодёжь считает» здесь означает «среди опрошенных».
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATA ================= -->
+  <section id="data" class="block">
+    <div class="container">
+      <h2>Данные</h2>
+      <p class="sub">Агрегированные частоты по всем вопросам — в удобном CSV.</p>
+
+      <div class="data-box">
+        <p>Файл содержит: номер вопроса, формулировку, вариант ответа, количество и процент. Кодировка UTF-8 с BOM — открывается в Excel без настроек.</p>
+        <button class="btn" id="download-csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать CSV
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container row">
+    <div>Опрос о молодёжной активности · декабрь 2026 · n = 52</div>
+    <div>Данные обезличены · <a href="#method">методология</a></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ПАЛИТРА
+   ========================================================= */
+const C = {
+  pos:   '#6ee7b7',
+  pos2:  '#a3e635',
+  warn:  '#fbbf24',
+  neg:   '#f87171',
+  sky:   '#7dd3fc',
+  violet:'#c4b5fd',
+  amber: '#fcd34d',
+  pink:  '#f472b6',
+  unsure:'#52525b'
+};
+
+/* =========================================================
+   ДАННЫЕ: 25 ВОПРОСОВ
+   ========================================================= */
+const QUESTIONS = [
+  { id: 1, title: 'Ваш пол',
+    options: [
+      { label: 'Мужской', n: 21, pct: 40.4, color: C.sky },
+      { label: 'Женский', n: 31, pct: 59.6, color: C.violet }
+    ]},
+  { id: 2, title: 'Ваш возраст',
+    options: [
+      { label: '14–17 лет', n: 17, pct: 32.7, color: C.sky },
+      { label: '18–20 лет', n: 18, pct: 34.6, color: C.sky },
+      { label: '21–24 года', n: 12, pct: 23.1, color: C.sky },
+      { label: '25–30 лет', n: 4, pct: 7.7, color: C.sky },
+      { label: 'Старше 30 лет', n: 1, pct: 1.9, color: C.sky }
+    ]},
+  { id: 3, title: 'Ваш основной род занятий',
+    options: [
+      { label: 'Учусь в школе / колледже', n: 17, pct: 32.7, color: C.sky },
+      { label: 'Учусь в вузе', n: 16, pct: 30.8, color: C.sky },
+      { label: 'Работаю', n: 6, pct: 11.5, color: C.sky },
+      { label: 'Совмещаю учёбу и работу', n: 12, pct: 23.1, color: C.sky },
+      { label: 'Временно не учусь и не работаю', n: 1, pct: 1.9, color: C.sky }
+    ]},
+  { id: 4, title: 'Как вы оцениваете своё материальное положение?',
+    options: [
+      { label: 'Денег хватает только на базовые нужды', n: 6, pct: 11.5, color: C.neg },
+      { label: 'Хватает на еду и одежду, крупные покупки — нет', n: 31, pct: 59.6, color: C.warn },
+      { label: 'Могу позволить себе крупные покупки', n: 15, pct: 28.8, color: C.pos }
+    ]},
+  { id: 5, title: 'Насколько вы вовлечены в общественную жизнь вашего города или учебного заведения?',
+    options: [
+      { label: 'Активно участвую постоянно', n: 10, pct: 19.2, color: C.pos },
+      { label: 'Участвую время от времени', n: 19, pct: 36.5, color: C.pos2 },
+      { label: 'Скорее наблюдаю со стороны', n: 15, pct: 28.8, color: C.warn },
+      { label: 'Совсем не участвую', n: 8, pct: 15.4, color: C.neg }
+    ]},
+  { id: 6, title: 'Знаете ли вы, какие молодёжные клубы и объединения работают в вашем городе/учебном заведении?',
+    options: [
+      { label: 'Да, знаю многие', n: 8, pct: 15.4, color: C.pos },
+      { label: 'Знаю 1–2 объединения', n: 18, pct: 34.6, color: C.pos2 },
+      { label: 'Слышал(а), но без подробностей', n: 15, pct: 28.8, color: C.warn },
+      { label: 'Нет, ничего не знаю', n: 11, pct: 21.2, color: C.neg }
+    ]},
+  { id: 7, title: 'Участвовали ли вы в волонтёрских или благотворительных инициативах за последний год?',
+    options: [
+      { label: 'Да, регулярно', n: 4, pct: 7.7, color: C.pos },
+      { label: 'Да, 1–2 раза', n: 16, pct: 30.8, color: C.pos2 },
+      { label: 'Нет, но хотел(а) бы', n: 26, pct: 50.0, color: C.sky },
+      { label: 'Нет и не планирую', n: 6, pct: 11.5, color: C.neg }
+    ]},
+  { id: 8, title: 'Состоите ли вы в самоуправлении, творческих, спортивных или общественных объединениях?',
+    options: [
+      { label: 'Да, активно участвую', n: 10, pct: 19.2, color: C.pos },
+      { label: 'Состою формально', n: 5, pct: 9.6, color: C.warn },
+      { label: 'Нет, но планирую вступить', n: 12, pct: 23.1, color: C.sky },
+      { label: 'Нет, не состою', n: 25, pct: 48.1, color: C.neg }
+    ]},
+  { id: 9, title: 'Участвовали ли вы в создании или реализации собственных социальных проектов?',
+    options: [
+      { label: 'Да, организовывал(а)', n: 5, pct: 9.6, color: C.pos },
+      { label: 'Помогал(а) в организации', n: 8, pct: 15.4, color: C.pos2 },
+      { label: 'Нет, но есть идеи', n: 18, pct: 34.6, color: C.sky },
+      { label: 'Нет, не интересует', n: 21, pct: 40.4, color: C.neg }
+    ]},
+  { id: 10, title: 'Откуда вы чаще всего узнаёте о молодёжных событиях и инициативах?',
+    options: [
+      { label: 'Соцсети и Telegram-каналы', n: 27, pct: 51.9, color: C.sky },
+      { label: 'От друзей и знакомых', n: 12, pct: 23.1, color: C.violet },
+      { label: 'В учебном заведении', n: 7, pct: 13.5, color: C.amber },
+      { label: 'Ниоткуда, информация не доходит', n: 6, pct: 11.5, color: C.neg }
+    ]},
+  { id: 11, title: 'Насколько вы информированы о доступных для молодёжи проектах и возможностях?',
+    options: [
+      { label: 'Полностью информирован(а)', n: 5, pct: 9.6, color: C.pos },
+      { label: 'Скорее информирован(а)', n: 14, pct: 26.9, color: C.pos2 },
+      { label: 'Скорее не информирован(а)', n: 15, pct: 28.8, color: C.warn },
+      { label: 'Совсем не информирован(а)', n: 18, pct: 34.6, color: C.neg }
+    ]},
+  { id: 12, title: 'Как вы оцениваете доступность молодёжных мероприятий и площадок в вашем городе?',
+    options: [
+      { label: 'Полностью доступны', n: 5, pct: 9.6, color: C.pos },
+      { label: 'Скорее доступны', n: 19, pct: 36.5, color: C.pos2 },
+      { label: 'Скорее недоступны', n: 15, pct: 28.8, color: C.warn },
+      { label: 'Совсем недоступны', n: 3, pct: 5.8, color: C.neg },
+      { label: 'Затрудняюсь ответить', n: 10, pct: 19.2, color: C.unsure }
+    ]},
+  { id: 13, title: 'Насколько молодёжные проекты соответствуют реальным интересам молодых людей?',
+    options: [
+      { label: 'Полностью соответствуют', n: 4, pct: 7.7, color: C.pos },
+      { label: 'Скорее соответствуют', n: 17, pct: 32.7, color: C.pos2 },
+      { label: 'Скорее не соответствуют', n: 15, pct: 28.8, color: C.warn },
+      { label: 'Совсем не соответствуют', n: 5, pct: 9.6, color: C.neg },
+      { label: 'Затрудняюсь ответить', n: 11, pct: 21.2, color: C.unsure }
+    ]},
+  { id: 14, title: 'Как вы оцениваете возможности для профессионального старта и первого опыта?',
+    options: [
+      { label: 'Отличные', n: 3, pct: 5.8, color: C.pos },
+      { label: 'Хорошие', n: 10, pct: 19.2, color: C.pos2 },
+      { label: 'Удовлетворительные', n: 26, pct: 50.0, color: C.warn },
+      { label: 'Плохие', n: 6, pct: 11.5, color: C.neg },
+      { label: 'Затрудняюсь ответить', n: 7, pct: 13.5, color: C.unsure }
+    ]},
+  { id: 15, title: 'Насколько вы удовлетворены инфраструктурой для досуга, общения и самореализации?',
+    options: [
+      { label: 'Полностью удовлетворён(а)', n: 3, pct: 5.8, color: C.pos },
+      { label: 'Скорее удовлетворён(а)', n: 18, pct: 34.6, color: C.pos2 },
+      { label: 'Скорее не удовлетворён(а)', n: 18, pct: 34.6, color: C.warn },
+      { label: 'Полностью не удовлетворён(а)', n: 13, pct: 25.0, color: C.neg }
+    ]},
+  { id: 16, title: 'Чувствуете ли вы поддержку молодёжных инициатив со стороны ближайшего окружения?',
+    options: [
+      { label: 'Да, всегда поддерживают', n: 9, pct: 17.3, color: C.pos },
+      { label: 'Скорее поддерживают', n: 16, pct: 30.8, color: C.pos2 },
+      { label: 'Скорее не поддерживают', n: 18, pct: 34.6, color: C.warn },
+      { label: 'Совсем не поддерживают', n: 4, pct: 7.7, color: C.neg },
+      { label: 'Затрудняюсь ответить', n: 5, pct: 9.6, color: C.unsure }
+    ]},
+  { id: 17, title: 'Насколько сплочённой и социально активной вы считаете молодёжь вашего города?',
+    options: [
+      { label: 'Очень активная и сплочённая', n: 4, pct: 7.7, color: C.pos },
+      { label: 'Скорее активная', n: 17, pct: 32.7, color: C.pos2 },
+      { label: 'Скорее пассивная и разобщённая', n: 20, pct: 38.5, color: C.warn },
+      { label: 'Совсем пассивная', n: 8, pct: 15.4, color: C.neg },
+      { label: 'Затрудняюсь ответить', n: 3, pct: 5.8, color: C.unsure }
+    ]},
+  { id: 18, title: 'Что для вас является главным стимулом для участия в общественной жизни?',
+    options: [
+      { label: 'Общение, новые знакомства', n: 14, pct: 26.9, color: C.sky },
+      { label: 'Получение опыта и навыков', n: 10, pct: 19.2, color: C.violet },
+      { label: 'Материальные бонусы', n: 11, pct: 21.2, color: C.amber },
+      { label: 'Желание приносить пользу', n: 12, pct: 23.1, color: C.pos },
+      { label: 'Ничто не мотивирует', n: 5, pct: 9.6, color: C.neg }
+    ]},
+  { id: 19, title: 'Что чаще всего мешает вам участвовать в общественной жизни и проектах?',
+    options: [
+      { label: 'Нехватка времени из-за учёбы/работы', n: 24, pct: 46.2, color: C.sky },
+      { label: 'Недостаток информации', n: 10, pct: 19.2, color: C.violet },
+      { label: 'Отсутствие интересных форматов', n: 10, pct: 19.2, color: C.amber },
+      { label: 'Неуверенность или нет компании', n: 7, pct: 13.5, color: C.pink },
+      { label: 'Ничего не мешает', n: 1, pct: 1.9, color: C.pos }
+    ]},
+  { id: 20, title: 'Какая сфера общественной жизни молодёжи требует наибольшего развития?',
+    options: [
+      { label: 'Профориентация и трудоустройство', n: 12, pct: 23.1, color: C.sky },
+      { label: 'Поддержка инициатив и стартапов', n: 10, pct: 19.2, color: C.violet },
+      { label: 'Социальная и психологическая поддержка', n: 12, pct: 23.1, color: C.pink },
+      { label: 'Культурный досуг и массовый спорт', n: 10, pct: 19.2, color: C.amber },
+      { label: 'Волонтёрство и экология', n: 8, pct: 15.4, color: C.pos }
+    ]},
+  { id: 21, title: 'Считаете ли вы, что активность молодёжи способна улучшить жизнь в городе?',
+    options: [
+      { label: 'Да, безусловно', n: 10, pct: 19.2, color: C.pos },
+      { label: 'Скорее да', n: 31, pct: 59.6, color: C.pos2 },
+      { label: 'Скорее нет', n: 8, pct: 15.4, color: C.warn },
+      { label: 'Нет, от нас ничего не зависит', n: 3, pct: 5.8, color: C.neg }
+    ]},
+  { id: 22, title: 'Готовы ли вы лично тратить свободное время на полезные дела для города?',
+    options: [
+      { label: 'Да, уже это делаю', n: 13, pct: 25.0, color: C.pos },
+      { label: 'Скорее да, если будет интересно', n: 21, pct: 40.4, color: C.pos2 },
+      { label: 'Скорее нет', n: 12, pct: 23.1, color: C.warn },
+      { label: 'Точно нет', n: 6, pct: 11.5, color: C.neg }
+    ]},
+  { id: 23, title: 'Важно ли, чтобы молодёжь сама участвовала в придумывании и организации проектов?',
+    options: [
+      { label: 'Да, это обязательно', n: 17, pct: 32.7, color: C.pos },
+      { label: 'Скорее да', n: 28, pct: 53.8, color: C.pos2 },
+      { label: 'Скорее нет', n: 3, pct: 5.8, color: C.warn },
+      { label: 'Нет, это дело взрослых организаторов', n: 4, pct: 7.7, color: C.neg }
+    ]},
+  { id: 24, title: 'Какой формат общественной активности вам наиболее интересен?',
+    options: [
+      { label: 'Образовательные встречи и дискуссии', n: 12, pct: 23.1, color: C.sky },
+      { label: 'Творческие фестивали и квизы', n: 9, pct: 17.3, color: C.violet },
+      { label: 'Спортивные соревнования и турслёты', n: 9, pct: 17.3, color: C.amber },
+      { label: 'Волонтёрские и экологические акции', n: 15, pct: 28.8, color: C.pos },
+      { label: 'Никакой формат не интересен', n: 7, pct: 13.5, color: C.neg }
+    ]},
+  { id: 25, title: 'Какого пространства или сообщества для молодёжи больше всего не хватает?',
+    options: [
+      { label: 'Открытых коворкингов и бесплатных мест', n: 17, pct: 32.7, color: C.sky },
+      { label: 'Творческих студий и арт-пространств', n: 11, pct: 21.2, color: C.violet },
+      { label: 'Доступных спортивных площадок', n: 5, pct: 9.6, color: C.amber },
+      { label: 'Карьерных клубов и стажировок', n: 15, pct: 28.8, color: C.pos },
+      { label: 'Всего достаточно', n: 4, pct: 7.7, color: C.unsure }
+    ]}
+];
+
+/* =========================================================
+   ФОРМАТИРОВАНИЕ
+   ========================================================= */
+function fmtPct(v) {
+  return v.toLocaleString('ru-RU', { maximumFractionDigits: 1 });
+}
+
+function barsHTML(q) {
+  return q.options.map(o => `
+    <div class="bar-row">
+      <div class="bar-label">${o.label}</div>
+      <div class="bar-track"><div class="bar-fill" data-w="${o.pct}" style="background:${o.color}"></div></div>
+      <div class="bar-val">${fmtPct(o.pct)}% <span class="n">· ${o.n}</span></div>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   РЕНДЕР: ВСЕ ВОПРОСЫ
+   ========================================================= */
+const qContainer = document.getElementById('questions-list');
+QUESTIONS.forEach(q => {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.innerHTML = `
+    <div class="q-head">
+      <span class="q-num">Q${q.id}</span>
+      <h3 class="q-title">${q.title}</h3>
+    </div>
+    <div class="q-meta">Одиночный выбор · n = 52</div>
+    <div class="bars">${barsHTML(q)}</div>
+  `;
+  qContainer.appendChild(card);
+});
+
+/* =========================================================
+   РЕНДЕР: МИНИ-ГРАФИКИ НА ГЛАВНОЙ
+   ========================================================= */
+const miniGrid = document.getElementById('mini-grid');
+const miniIds = [19, 24, 25];
+miniIds.forEach(id => {
+  const q = QUESTIONS.find(x => x.id === id);
+  const card = document.createElement('div');
+  card.className = 'mini-card';
+  card.innerHTML = `
+    <h4>Q${q.id}. ${q.title}</h4>
+    <div class="mini-sub">n = 52</div>
+    <div class="bars">${barsHTML(q)}</div>
+  `;
+  miniGrid.appendChild(card);
+});
+
+/* =========================================================
+   АНИМАЦИЯ ПОЛОС
+   ========================================================= */
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.bar-fill').forEach(el => {
+      const w = el.dataset.w;
+      if (w) el.style.width = w + '%';
+    });
+  });
+});
+
+/* =========================================================
+   ВЫГРУЗКА CSV
+   ========================================================= */
+document.getElementById('download-csv').addEventListener('click', () => {
+  const rows = [['Вопрос №', 'Формулировка', 'Вариант', 'Кол-во', '%']];
+  QUESTIONS.forEach(q => {
+    q.options.forEach(o => {
+      rows.push([
+        'Q' + q.id,
+        q.title,
+        o.label,
+        o.n,
+        fmtPct(o.pct)
+      ]);
+    });
+  });
+
+  const escape = v => {
+    const s = String(v);
+    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+
+  const csv = '\uFEFF' + rows.map(r => r.map(escape).join(';')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'survey_molodezhnaya_aktivnost_frequencies.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
